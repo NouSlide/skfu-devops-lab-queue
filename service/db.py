@@ -22,8 +22,12 @@ def database():
         port=int(os.getenv("DB_PORT", "5432")),
         dbname=os.getenv("POSTGRES_DB", "skfu"),
         user=os.getenv("POSTGRES_USER", "skfu"),
-        password=password, connect_timeout=3,
-        options="-c statement_timeout=5000 -c timezone=UTC",
+        password=password,
+        connect_timeout=int(os.getenv("DB_CONNECT_TIMEOUT_SECONDS", "3")),
+        options=(
+            f"-c statement_timeout={int(os.getenv('DB_STATEMENT_TIMEOUT_MS', '5000'))} "
+            "-c timezone=UTC"
+        ),
         row_factory=dict_row,
     ) as conn:
         # При недоступной БД следующая операция попробует снова.

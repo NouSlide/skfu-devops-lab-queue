@@ -10,3 +10,12 @@ services:
     # scripts/deploy.sh still checks /ready and /health directly.
     healthcheck:
       disable: true
+    environment:
+      POLL_SECONDS: ${TCG_POLL_SECONDS:-30}
+      DB_CONNECT_TIMEOUT_SECONDS: ${TCG_DB_CONNECT_TIMEOUT_SECONDS:-15}
+      DB_STATEMENT_TIMEOUT_MS: ${TCG_DB_STATEMENT_TIMEOUT_MS:-30000}
+  worker:
+    environment:
+      POLL_SECONDS: ${TCG_POLL_SECONDS:-30}
+      DB_CONNECT_TIMEOUT_SECONDS: ${TCG_DB_CONNECT_TIMEOUT_SECONDS:-15}
+      DB_STATEMENT_TIMEOUT_MS: ${TCG_DB_STATEMENT_TIMEOUT_MS:-30000}
