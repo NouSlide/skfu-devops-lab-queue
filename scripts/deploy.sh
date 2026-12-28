@@ -21,17 +21,22 @@ export APP_VERSION="$(git rev-parse --short HEAD)"
 echo "Deploying lab-queue version ${APP_VERSION}"
 docker compose up -d --build
 
-for attempt in $(seq 1 30); do
-    if curl --silent --show-error --fail http://127.0.0.1:8000/ready >/dev/null; then
+ready_timeout="${DEPLOY_READY_TIMEOUT_SECONDS:-600}"
+ready_poll="${DEPLOY_READY_POLL_SECONDS:-5}"
+ready=0
+deadline=$((SECONDS + ready_timeout))
+while (( SECONDS < deadline )); do
+    if curl --silent --show-error --fail --max-time 10 http://127.0.0.1:8000/ready >/dev/null; then
+        ready=1
         break
     fi
-    if [[ "$attempt" -eq 30 ]]; then
-        echo "API не стала готова за 60 секунд. Последние логи:" >&2
-        docker compose logs --tail=80 api db >&2 || true
-        exit 1
-    fi
-    sleep 2
+    sleep "$ready_poll"
 done
+if [[ "$ready" -ne 1 ]]; then
+    echo "API не стала готова за ${ready_timeout} секунд. Последние логи:" >&2
+    docker compose logs --tail=80 api db >&2 || true
+    exit 1
+fi
 
 docker compose exec -T api python - <<'PY'
 import json
@@ -50,7 +55,7 @@ with urllib.request.urlopen(f"{base}/health", timeout=3) as response:
 if version != expected:
     sys.exit(f"Ожидалась версия {expected}, запущена {version}")
 
-deadline = time.monotonic() + max(60, interval + 30)
+deadline = time.monotonic() + max(180, interval + 60)
 while time.monotonic() < deadline:
     with urllib.request.urlopen(f"{base}/api/state", timeout=3) as response:
         state = json.load(response)

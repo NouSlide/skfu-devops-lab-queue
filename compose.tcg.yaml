@@ -1,0 +1,12 @@
+services:
+  db:
+    healthcheck:
+      interval: 1m
+      timeout: 30s
+      retries: 12
+      start_period: 5m
+  api:
+    # Frequent Python probes can overwhelm a slow TCG guest.
+    # scripts/deploy.sh still checks /ready and /health directly.
+    healthcheck:
+      disable: true
