@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Очередь на защиту · СКФУ</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/site.css">
+  <script defer src="/static/common.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#77e4c5" stroke-width="2.4" stroke-linejoin="round"><path d="M2 9 16 2l14 7-14 7zM2 16l14 7 14-7M2 23l14 7 14-7"/></svg>
+  <strong>СКФУ</strong> / DevOps</div>
+  <nav class="links"><a href="/docs">API</a><a href="/ready">Готовность</a><a href="/metrics">Метрики</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="row"><div class="eyebrow">Учебный стенд · 01</div><span class="tag wait" id="worker">Worker · подключение</span></div>
+  <h1>Очередь на защиту</h1>
+  <p class="sub">Запишитесь под псевдонимом. Преподаватель вызовет студентов по порядку.</p>
+  <div id="issue" role="alert" hidden></div>
+  <div class="cards">
+    <div class="card"><small>Ждут вызова</small><strong id="num0">—</strong></div>
+    <div class="card"><small>Завершено за сегодня</small><strong id="num1">—</strong></div>
+    <div class="card"><small>В среднем до вызова</small><strong id="num2">—</strong></div>
+  </div>
+  <section aria-label="Новая запись">
+    <form id="form">
+      <label>Псевдоним<input id="alias" required minlength="2" maxlength="40" placeholder="Например, Сова" autocomplete="off"></label>
+      <label>Лабораторная работа<input id="lab" required type="number" min="1" max="20" value="1"></label>
+      <button id="submit">Записаться</button>
+    </form>
+    <div id="notice" role="status" hidden></div>
+  </section>
+  <section>
+    <div class="row"><h2>Сейчас в очереди</h2><button id="call">Вызвать следующего</button></div>
+    <div id="active"></div>
+  </section>
+  <section>
+    <h2>История защит</h2>
+    <p class="hint">Последние 10 завершённых защит. Сводку за сутки по UTC обновляет worker.</p>
+    <div id="history"></div>
+  </section>
+  <div class="foot"><span id="stamp">Подключение к API…</span><span id="version"></span></div>
+</main>
+</body></html>

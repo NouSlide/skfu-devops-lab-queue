@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+*.pem
+*.key
+*.dump
+backups/
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/
